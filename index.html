@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《精度之軸：黑手匠魂 × 精密智造》｜115-2 TNDA 互動展區企劃提案</title>
+  <style>
+    :root {
+      --bg-dark: #0B1120;
+      --bg-card: #111827;
+      --bg-card-hover: #1E293B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent-amber: #F59E0B;
+      --accent-cyan: #06B6D4;
+      --accent-blue: #3B82F6;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .brand span.tag {
+      background: linear-gradient(135deg, var(--accent-amber), #D97706);
+      color: #0B1120;
+      font-size: 0.72rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-left: 1.25rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 5.5rem 1.5rem 4.5rem;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.16), transparent 48%),
+        linear-gradient(180deg, #0B1120 0%, #0F172A 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      background: rgba(6, 182, 212, 0.1);
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 .amber { color: var(--accent-amber); }
+    .hero h1 .cyan { color: var(--accent-cyan); }
+
+    .hero p.subtitle {
+      max-width: 760px;
+      margin: 0 auto 2.25rem;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    .spec-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.85rem 1.35rem;
+      min-width: 175px;
+      text-align: center;
+    }
+
+    .pill .label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .pill .val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Main Container */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-kicker {
+      color: var(--accent-cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      max-width: 740px;
+    }
+
+    /* Dual Layer Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(6, 182, 212, 0.45);
+    }
+
+    .card.amber-border:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag-amber {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+    }
+
+    .tag-cyan {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent-cyan);
+    }
+
+    .card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+
+    .card ul li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.55rem;
+      color: #CBD5E1;
+      font-size: 0.96rem;
+    }
+
+    .card ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    .card.amber-border ul li::before {
+      color: var(--accent-amber);
+    }
+
+    /* Interactive Handwheel Simulator */
+    .simulator-box {
+      background: linear-gradient(145deg, #111827, #0F172A);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sim-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .rev-display {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+    }
+
+    .xray-btn {
+      background: #1E293B;
+      color: var(--text-main);
+      border: 1px solid var(--accent-cyan);
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .xray-btn.active {
+      background: var(--accent-cyan);
+      color: #0B1120;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-amber);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stage-tab {
+      background: #0B1120;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .stage-tab.active {
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--text-main);
+    }
+
+    .stage-tab strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .stage-tab span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sim-visual-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .sim-visual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .blueprint-canvas {
+      background: #070D19;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.25rem;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sim-details h4 {
+      font-size: 1.3rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.65rem;
+    }
+
+    .sim-detail-item {
+      margin-bottom: 0.85rem;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border-left: 3px solid var(--accent-amber);
+    }
+
+    .sim-detail-item.cyan-left {
+      border-left-color: var(--accent-cyan);
+    }
+
+    .sim-detail-item small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Spatial Floorplan SVG Wrapper */
+    .floorplan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    /* Budget Table & Bars */
+    .budget-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 850px) {
+      .budget-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bar-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: #1E293B;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: #1E293B;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr.total-row {
+      background: rgba(245, 158, 11, 0.12);
+      font-weight: 800;
+      color: var(--accent-amber);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: #070B14;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="tag">TNDA 03</span>
+        <span>精度之軸｜9m × 9m 互動展區企劃</span>
+      </div>
+      <nav>
+        <a href="#concept">創意概念</a>
+        <a href="#interactive">虛實互動模擬</a>
+        <a href="#spatial">9×9 空間配置</a>
+        <a href="#budget">70萬預算規劃</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-badge">115-2 TNDA 聯盟學員徵選 — 指定實作題 03 互動設計（方場計畫）</div>
+    <h1>
+      《精度之軸：<span class="amber">黑手匠魂</span> × <span class="cyan">精密智造</span>》
+    </h1>
+    <p class="subtitle">
+      在真實的 9m × 9m 展場中，讓雙手觸摸退役傳統車銑床的鑄鐵手輪，透過混合實境（MR）空間對位與高流明地坪光雕投影，見證虛擬五軸加工中心機於同一座標原位浮現、解構並包覆傳統機台，演繹台灣製造業從「手感」到「微米」的跨時空躍遷。
+    </p>
+
+    <div class="spec-pills">
+      <div class="pill">
+        <span class="label">BOOTH / 展區尺度</span>
+        <span class="val">9m × 9m 虛實同位</span>
+      </div>
+      <div class="pill">
+        <span class="label">BUDGET / 總預算控管</span>
+        <span class="val" style="color: var(--accent-amber);">NT$ 700,000</span>
+      </div>
+      <div class="pill">
+        <span class="label">FORMAT / 作品形式</span>
+        <span class="val" style="color: var(--accent-cyan);">地坪投影 × 公共藝術 × MR</span>
+      </div>
+      <div class="pill">
+        <span class="label">PROPOSER / 提案人</span>
+        <span class="val">林宥丞（高科大電子系）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: Creative Concept -->
+  <section id="concept">
+    <div class="section-header">
+      <div class="section-kicker">01 / CREATIVE CONCEPT & HIGHLIGHTS</div>
+      <h2 class="section-title">創意概念與設計亮點：雙層空間的「時空疊影」</h2>
+      <p class="section-desc">
+        解決大型五軸加工機難以搬入展場、觀眾隔著護欄無法理解內部切削邏輯的痛點，並完全符合簡章「投影、LED、公共藝術裝置至少一項」之規範，打造多人共賞、虛實交融的沉浸場域。
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card amber-border">
+        <span class="card-tag tag-amber">實體基底層｜公共藝術 × 地坪光雕投影</span>
+        <h3>看得見、摸得到的「黑手記憶」</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          未配戴頭顯的排隊觀眾也能在 9m × 9m 物理空間中獲得完整視覺震撼，解決頭顯體驗人數限制。
+        </p>
+        <ul>
+          <li><strong>退役傳統車銑床公共藝術</strong>：展區正中央設置經藝術化霧面烤漆改造之退役手動車銑床，保留鑄鐵機身與機械手輪真實觸感。</li>
+          <li><strong>手輪旋轉編碼器感測</strong>：於 X/Z 軸手輪隱蔽加裝工業級光學編碼器（600 P/R），將「手搖進刀」轉化為數位訊號。</li>
+          <li><strong>9m × 9m 互動地坪光雕投影</strong>：上方桁架吊掛雙台 6,500 流明短焦雷射投影機，將地面化為動態工程藍圖與數位光場。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-cyan">虛擬疊加層｜MR 全彩透視 × 空間錨點對位</span>
+        <h3>同一座標原位生長的「五軸同動智造」</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          採用具備全彩透視（Passthrough）之 MR 頭顯，觀眾在看見真實場地與同伴的同時，見證虛擬機台原位演化。
+        </p>
+        <ul>
+          <li><strong>毫米級空間錨點鎖定</strong>：透過空間錨點與定位標記，將虛擬五軸 CNC 精準鎖定於實體車床世界座標原點（0,0,0）。</li>
+          <li><strong>實體驅動虛擬演化</strong>：轉動實體車床手輪的累計圈數，即時控制虛擬五軸機台包覆、解構傳統機身並啟動多軸聯動。</li>
+          <li><strong>走入式 X 光機艙透視</strong>：觀眾可繞行機台 360 度走動，近距離透視高速主軸加工航太渦輪葉片與冷卻液流體路徑。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Simulator -->
+  <section id="interactive" style="padding-top: 1rem;">
+    <div class="section-header">
+      <div class="section-kicker">02 / INTERACTIVE EXPERIENCE FLOW</div>
+      <h2 class="section-title">觀眾互動體驗模擬：轉動實體手輪（0 ～ 10 圈）</h2>
+      <p class="section-desc">
+        拖曳下方滑桿模擬觀眾轉動實體車床手輪，或直接點擊各階段頁籤，預覽「實體地坪投影」與「MR 頭顯原位疊加」的同步變化。
+      </p>
+    </div>
+
+    <div class="simulator-box">
+      <div class="sim-controls">
+        <div class="sim-top-row">
+          <div class="rev-display">手輪累計轉動：<span id="rev-val">1.5</span> 圈（<span id="stage-badge">階段一：傳統工藝基準</span>）</div>
+          <button id="xray-toggle" class="xray-btn" onclick="toggleXray()">切換「X 光微米透視鈕」：OFF</button>
+        </div>
+        <input type="range" id="wheel-slider" min="0" max="10" step="0.5" value="1.5" oninput="updateSimulator(this.value)" />
+      </div>
+
+      <div class="stage-tabs">
+        <button class="stage-tab active" id="tab-1" onclick="setStage(1.5, false)">
+          <strong>階段一（0 ~ 3 圈）</strong>
+          <span>傳統手動工藝基準</span>
+        </button>
+        <button class="stage-tab" id="tab-2" onclick="setStage(5.5, false)">
+          <strong>階段二（4 ~ 7 圈）</strong>
+          <span>數位座標解構轉譯</span>
+        </button>
+        <button class="stage-tab" id="tab-3" onclick="setStage(9.0, false)">
+          <strong>階段三（8 ~ 10 圈）</strong>
+          <span>五軸智造完全體</span>
+        </button>
+        <button class="stage-tab" id="tab-4" onclick="setStage(10.0, true)">
+          <strong>階段四（按下透視鈕）</strong>
+          <span>微米級 X 光機艙透視</span>
+        </button>
+      </div>
+
+      <div class="sim-visual-grid">
+        <div class="blueprint-canvas">
+          <!-- Dynamic SVG Visualization of Lathe -> 5-Axis CNC Overlay -->
+          <svg id="sim-svg" viewBox="0 0 420 240" width="100%" height="230">
+            <!-- Floor Grid -->
+            <polygon points="30,210 390,210 340,165 80,165" fill="rgba(245, 158, 11, 0.08)" stroke="#F59E0B" stroke-width="1" stroke-dasharray="4 3" id="floor-poly"/>
+            <text x="210" y="228" fill="#94A3B8" font-size="11" text-anchor="middle" id="floor-label">實體地坪投影：泛黃工程藍圖網格 ＆ 游標卡尺刻度</text>
+
+            <!-- Physical Traditional Lathe (Always Present) -->
+            <g id="lathe-group">
+              <rect x="125" y="135" width="170" height="45" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+              <rect x="135" y="100" width="55" height="35" rx="3" fill="#475569" stroke="#CBD5E1" stroke-width="1.5"/>
+              <!-- Chuck & Spindle -->
+              <rect x="190" y="108" width="18" height="20" fill="#94A3B8"/>
+              <line x1="208" y1="118" x2="275" y2="118" stroke="#F59E0B" stroke-width="3"/>
+              <!-- Handwheel -->
+              <circle cx="235" cy="155" r="14" fill="none" stroke="#F59E0B" stroke-width="3" id="handwheel-ring"/>
+              <line x1="221" y1="155" x2="249" y2="155" stroke="#F59E0B" stroke-width="2" id="handwheel-spoke"/>
+              <text x="210" y="193" fill="#FCD34D" font-size="10.5" font-weight="bold" text-anchor="middle">實體：退役傳統車銑床（公共藝術主體）</text>
+            </g>
+
+            <!-- Virtual 5-Axis CNC Overlay (Fades/Morphs in based on stage) -->
+            <g id="cnc-group" opacity="0.15" style="transition: opacity 0.4s;">
+              <rect x="105" y="55" width="210" height="130" rx="10" fill="rgba(6, 182, 212, 0.12)" stroke="#06B6D4" stroke-width="2" stroke-dasharray="6 3"/>
+              <!-- 5-Axis Swivel Head & Rotary Table -->
+              <path d="M185,55 L235,55 L220,90 L200,90 Z" fill="rgba(6, 182, 212, 0.35)" stroke="#22D3EE" stroke-width="1.5"/>
+              <ellipse cx="210" cy="135" rx="38" ry="10" fill="none" stroke="#22D3EE" stroke-width="2"/>
+              <path d="M195,120 Q210,102 225,120" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+              <text x="210" y="42" fill="#22D3EE" font-size="11.5" font-weight="bold" text-anchor="middle" id="cnc-title">MR 虛擬疊加：傳統三軸（X/Y/Z）座標標示</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="sim-details">
+          <h4 id="detail-title">階段一：傳統工藝基準（手輪 0 ~ 3 圈）</h4>
+          <div class="sim-detail-item">
+            <small>實體地坪光雕投影表現（全場觀眾共賞）</small>
+            <div id="detail-floor">地面投射泛黃機械製圖藍圖網格、游標卡尺精準刻度與隨手輪轉速飛濺的橘紅色金屬切削火花。</div>
+          </div>
+          <div class="sim-detail-item cyan-left">
+            <small>MR 頭顯原位虛實疊加視覺（體驗者第一視角）</small>
+            <div id="detail-mr">真實傳統車床清晰可見，虛擬空間於機台旁浮現傳統三軸（X/Y/Z）向量箭頭與老師傅人工對刀軌跡虛影。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: 9m x 9m Spatial Layout -->
+  <section id="spatial" style="padding-top: 1rem;">
+    <div class="section-header">
+      <div class="section-kicker">03 / 9M × 9M SPATIAL ARCHITECTURE</div>
+      <h2 class="section-title">9m × 9m 展區平面配置與動線規劃</h2>
+      <p class="section-desc">
+        在 900 cm × 900 cm 方正基地內劃分「中央核心互動區」、「環形安全緩衝與光雕投影區」及「排隊共賞與頭顯整備區」，確保動線流暢與設備安全。
+      </p>
+    </div>
+
+    <div class="floorplan-card">
+      <svg viewBox="0 0 800 360" width="100%" height="auto">
+        <!-- Outer 9x9 Boundary -->
+        <rect x="40" y="25" width="320" height="310" rx="8" fill="#0F172A" stroke="#06B6D4" stroke-width="2.5" stroke-dasharray="8 4"/>
+        <text x="200" y="16" fill="#06B6D4" font-size="12" font-weight="bold" text-anchor="middle">9m (900 cm) 展區物理邊界</text>
+        <text x="22" y="180" fill="#06B6D4" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 22 180)">9m (900 cm) 展區物理邊界</text>
+
+        <!-- Projection Zone -->
+        <rect x="65" y="50" width="270" height="260" rx="6" fill="rgba(6, 182, 212, 0.06)" stroke="#334155" stroke-width="1"/>
+        <text x="200" y="72" fill="#94A3B8" font-size="11" text-anchor="middle">消光黑投影地坪區（G-code ＆ 藍圖光雕）</text>
+
+        <!-- Center Machine -->
+        <rect x="140" y="135" width="120" height="80" rx="8" fill="rgba(245, 158, 11, 0.2)" stroke="#F59E0B" stroke-width="2"/>
+        <text x="200" y="170" fill="#FCD34D" font-size="12" font-weight="bold" text-anchor="middle">傳統手動車銑床</text>
+        <text x="200" y="188" fill="#FDE68A" font-size="10" text-anchor="middle">(MR 空間錨點原點)</text>
+
+        <!-- 4 MR Viewpoints -->
+        <circle cx="115" cy="120" r="10" fill="#3B82F6"/>
+        <text x="115" y="105" fill="#93C5FD" font-size="9.5" text-anchor="middle">MR 體驗者 1</text>
+        <circle cx="285" cy="120" r="10" fill="#3B82F6"/>
+        <text x="285" y="105" fill="#93C5FD" font-size="9.5" text-anchor="middle">MR 體驗者 2</text>
+        <circle cx="115" cy="235" r="10" fill="#3B82F6"/>
+        <text x="115" y="256" fill="#93C5FD" font-size="9.5" text-anchor="middle">MR 體驗者 3</text>
+        <circle cx="285" cy="235" r="10" fill="#3B82F6"/>
+        <text x="285" y="256" fill="#93C5FD" font-size="9.5" text-anchor="middle">MR 體驗者 4</text>
+
+        <!-- Right Side Legend / Technical Specs -->
+        <g transform="translate(400, 30)">
+          <rect x="0" y="0" width="365" height="68" rx="10" fill="#1E293B"/>
+          <text x="18" y="26" fill="#F59E0B" font-size="13" font-weight="bold">1. 中央公共藝術與感測核心（2m × 1.5m）</text>
+          <text x="18" y="48" fill="#CBD5E1" font-size="11.5">放置 400kg 級教學退役車銑床，底座配置高對比定位標記與分散載重鋼板。</text>
+
+          <rect x="0" y="82" width="365" height="68" rx="10" fill="#1E293B"/>
+          <text x="18" y="108" fill="#06B6D4" font-size="13" font-weight="bold">2. 雙機邊緣融合地坪投影（9m × 9m 全覆蓋）</text>
+          <text x="18" y="130" fill="#CBD5E1" font-size="11.5">頂部桁架吊掛 2 台 6,500 流明短焦雷射投影機，消除人員走動陰影盲區。</text>
+
+          <rect x="0" y="164" width="365" height="68" rx="10" fill="#1E293B"/>
+          <text x="18" y="190" fill="#60A5FA" font-size="13" font-weight="bold">3. 四人同步 MR 空間運算體驗圈</text>
+          <text x="18" y="212" fill="#CBD5E1" font-size="11.5">透過區域網路 WebSocket 60Hz 低延遲同步（&lt;17ms），4 台頭顯畫面完全一致。</text>
+
+          <rect x="0" y="246" width="365" height="64" rx="10" fill="#1E293B"/>
+          <text x="18" y="272" fill="#34D399" font-size="13" font-weight="bold">4. 入口整備與外接共賞區</text>
+          <text x="18" y="294" fill="#CBD5E1" font-size="11.5">設置頭顯紫外線消毒櫃與第一視角即時轉播螢幕，讓場外排隊觀眾同步觀看。</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Section 4: Budget Planning -->
+  <section id="budget" style="padding-top: 1rem;">
+    <div class="section-header">
+      <div class="section-kicker">04 / BUDGET ALLOCATION (NT$ 700,000 CAP)</div>
+      <h2 class="section-title">70 萬元製作預算規劃與分配理由</h2>
+      <p class="section-desc">
+        採取「核心 MR 軟體自主開發、高單價設備以租代買、實體車床產學借展」策略，將總經費精準控管於新台幣 700,000 元整（含所有軟硬體、施工與人力費用）。
+      </p>
+    </div>
+
+    <div class="budget-wrapper">
+      <div class="card">
+        <h3 style="margin-bottom: 1.25rem;">經費結構佔比視覺化</h3>
+
+        <div class="bar-group">
+          <div class="bar-label-row">
+            <span>一、互動內容與 MR 軟體開發</span>
+            <span style="color: var(--accent-cyan);">NT$ 280,000（40.0%）</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 40%; background: var(--accent-cyan);"></div>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-label-row">
+            <span>二、硬體設備租賃與感測模組</span>
+            <span style="color: var(--accent-blue);">NT$ 180,000（25.7%）</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 25.7%; background: var(--accent-blue);"></div>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-label-row">
+            <span>三、實體機台與展場施工佈置</span>
+            <span style="color: var(--accent-amber);">NT$ 140,000（20.0%）</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 20%; background: var(--accent-amber);"></div>
+          </div>
+        </div>
+
+        <div class="bar-group" style="margin-bottom: 0;">
+          <div class="bar-label-row">
+            <span>四、企劃設計、現場人力與雜支</span>
+            <span style="color: #10B981;">NT$ 100,000（14.3%）</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 14.3%; background: #10B981;"></div>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>大項目</th>
+            <th>細項內容與分配理由</th>
+            <th class="num">金額（NTD）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>互動內容與<br>MR 軟體開發</strong></td>
+            <td>Unity MR 空間錨點對位程式、五軸加工機高精度 3D 拆解動畫、地坪互動光雕程式（本案核心創意與技術亮點，確保零飄移）。</td>
+            <td class="num">280,000</td>
+          </tr>
+          <tr>
+            <td><strong>硬體設備租賃<br>與感測系統</strong></td>
+            <td>全彩透視 MR 頭顯 4 組（展期租賃）、6,500 流明短焦雷射投影機 2 台、光學旋轉編碼器與 ESP32 感測模組（以租代買省資本支出）。</td>
+            <td class="num">180,000</td>
+          </tr>
+          <tr>
+            <td><strong>實體機台與<br>展場施工佈置</strong></td>
+            <td>退役傳統車銑床產學借展吊運、霧面防鏽烤漆、9m × 9m 消光投影地貼、桁架與載重鋼板（借展省去購機費，確保展館樓板安全）。</td>
+            <td class="num">140,000</td>
+          </tr>
+          <tr>
+            <td><strong>企劃設計、<br>人力與雜支</strong></td>
+            <td>展區視覺識別、佈撤展工讀、現場 2 名 MR 頭顯消毒與操作引導人力、公共意外險與預備金（確保展期衛生與營運流暢）。</td>
+            <td class="num">100,000</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2">總計（符合 NT$ 700,000 總預算上限，含所有費用）</td>
+            <td class="num">700,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>115-2 TNDA 聯盟學員徵選 — 指定實作題 03 互動設計《方場計畫：70 萬互動展區企劃提案》</strong></p>
+    <p style="margin-top: 0.35rem;">提案作品：《精度之軸：黑手匠魂 × 精密智造》｜本頁面採純靜態無追蹤架構，支援無痕視窗快速開啟瀏覽</p>
+  </footer>
+
+  <script>
+    let isXray = false;
+
+    const stageConfigs = {
+      1: {
+        badge: "階段一：傳統工藝基準",
+        title: "階段一：傳統工藝基準（手輪 0 ~ 3 圈）",
+        floor: "地面投射泛黃機械製圖藍圖網格、游標卡尺精準刻度與隨手輪轉速飛濺的橘紅色金屬切削火花。",
+        mr: "真實傳統車床清晰可見，虛擬空間於機台旁浮現傳統三軸（X/Y/Z）向量箭頭與老師傅人工對刀軌跡虛影。",
+        cncOpacity: "0.22",
+        cncTitle: "MR 虛擬疊加：傳統三軸（X/Y/Z）工藝座標標示",
+        floorColor: "rgba(245, 158, 11, 0.12)",
+        floorStroke: "#F59E0B",
+        floorLabel: "實體地坪投影：泛黃工程藍圖網格 ＆ 游標卡尺刻度"
+      },
+      2: {
+        badge: "階段二：數位座標解構轉譯",
+        title: "階段二：數位座標解構轉譯（手輪 4 ~ 7 圈）",
+        floor: "藍圖網格轉化為藍綠色數位座標系，地面出現隨手輪轉動速度流動的 CNC G-code 程式碼瀑布。",
+        mr: "傳統車床外殼呈現半透明線框解構，虛擬五軸加工機之旋轉工作台（A/C 軸）於原位生長包覆。",
+        cncOpacity: "0.58",
+        cncTitle: "MR 虛擬疊加：A/C 旋轉軸生長 ＆ 機身線框解構",
+        floorColor: "rgba(59, 130, 246, 0.14)",
+        floorStroke: "#3B82F6",
+        floorLabel: "實體地坪投影：數位座標網格 ＆ 流動 G-code 程式碼"
+      },
+      3: {
+        badge: "階段三：五軸智造完全體",
+        title: "階段三：五軸智造完全體（手輪 8 ~ 10 圈）",
+        floor: "地坪呈現高速主軸同心圓科技光波，光紋頻率隨五軸同動切削速度即時脈動。",
+        mr: "完整的五軸同動加工中心機取代原車床位置，機艙門自動開啟展示航太渦輪葉片複雜曲面加工。",
+        cncOpacity: "0.95",
+        cncTitle: "MR 虛擬疊加：五軸同動加工中心機（航太葉片切削中）",
+        floorColor: "rgba(6, 182, 212, 0.16)",
+        floorStroke: "#06B6D4",
+        floorLabel: "實體地坪投影：高速主軸同心圓光波 ＆ 切削軌跡"
+      },
+      4: {
+        badge: "階段四：微米級 X 光透視",
+        title: "階段四：微米級 X 光機艙透視（按下實體透視鈕）",
+        floor: "全場地坪轉為深藍靜謐光場，投射 ±0.002 mm 加工公差數據與刀具避障熱力圖。",
+        mr: "開啟全機 X 光透視模式，觀眾可走近機台內部觀察五軸刀具避障路徑與冷卻液流體動態模擬。",
+        cncOpacity: "1.0",
+        cncTitle: "MR 虛擬疊加：X 光透視模式（±0.002 mm 刀具避障與冷卻流體）",
+        floorColor: "rgba(16, 185, 129, 0.16)",
+        floorStroke: "#10B981",
+        floorLabel: "實體地坪投影：深藍靜謐光場 ＆ ±0.002 mm 精度數據"
+      }
+    };
+
+    function updateSimulator(val) {
+      const revs = parseFloat(val);
+      document.getElementById("rev-val").textContent = revs.toFixed(1);
+
+      // Rotate handwheel spoke visually
+      const angle = revs * 36;
+      const hwRing = document.getElementById("handwheel-ring");
+      const hwSpoke = document.getElementById("handwheel-spoke");
+      hwSpoke.setAttribute("transform", `rotate(${angle} 235 155)`);
+
+      let stage = 1;
+      if (isXray) {
+        stage = 4;
+      } else if (revs >= 8.0) {
+        stage = 3;
+      } else if (revs >= 4.0) {
+        stage = 2;
+      }
+
+      const cfg = stageConfigs[stage];
+      document.getElementById("stage-badge").textContent = cfg.badge;
+      document.getElementById("detail-title").textContent = cfg.title;
+      document.getElementById("detail-floor").textContent = cfg.floor;
+      document.getElementById("detail-mr").textContent = cfg.mr;
+
+      const cncGroup = document.getElementById("cnc-group");
+      cncGroup.setAttribute("opacity", cfg.cncOpacity);
+      document.getElementById("cnc-title").textContent = cfg.cncTitle;
+
+      const floorPoly = document.getElementById("floor-poly");
+      floorPoly.setAttribute("fill", cfg.floorColor);
+      floorPoly.setAttribute("stroke", cfg.floorStroke);
+      document.getElementById("floor-label").textContent = cfg.floorLabel;
+
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`tab-${i}`).classList.toggle("active", i === stage);
+      }
+    }
+
+    function setStage(revs, xrayState) {
+      isXray = xrayState;
+      const btn = document.getElementById("xray-toggle");
+      btn.classList.toggle("active", isXray);
+      btn.textContent = `切換「X 光微米透視鈕」：${isXray ? "ON" : "OFF"}`;
+
+      const slider = document.getElementById("wheel-slider");
+      slider.value = revs;
+      updateSimulator(revs);
+    }
+
+    function toggleXray() {
+      isXray = !isXray;
+      const btn = document.getElementById("xray-toggle");
+      btn.classList.toggle("active", isXray);
+      btn.textContent = `切換「X 光微米透視鈕」：${isXray ? "ON" : "OFF"}`;
+      updateSimulator(document.getElementById("wheel-slider").value);
+    }
+
+    // Initialize
+    updateSimulator(1.5);
+  </script>
+</body>
+</html>
